@@ -51,7 +51,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name='batch-processing'
         options={{
-          title: 'Process',
+          title: 'Batch',
           tabBarIcon: ({ color, focused }) => (
             <CubeIcon
               size={30}
