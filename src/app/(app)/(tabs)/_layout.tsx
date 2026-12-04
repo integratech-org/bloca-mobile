@@ -1,12 +1,10 @@
 import { Tabs } from 'expo-router';
 import { PlatformPressable } from 'expo-router/build/react-navigation';
-import { Pressable, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 import { HouseIcon } from 'phosphor-react-native/src/icons/House';
-import { SealCheckIcon } from 'phosphor-react-native/src/icons/SealCheck';
 import { ClockCounterClockwiseIcon } from 'phosphor-react-native/src/icons/ClockCounterClockwise';
-import { PlusIcon } from 'phosphor-react-native/src/icons/Plus';
 import { UserIcon } from 'phosphor-react-native/src/icons/User';
+import { CubeIcon } from 'phosphor-react-native/src/icons/Cube';
 
 export default function TabsLayout() {
   const [surface, accent, accentFg, muted, border] = useCSSVariable([
@@ -51,33 +49,15 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name='quality-grade'
+        name='batch-processing'
         options={{
-          title: 'Quality Grade',
+          title: 'Batch',
           tabBarIcon: ({ color, focused }) => (
-            <SealCheckIcon
+            <CubeIcon
               size={30}
               weight={focused ? 'fill' : 'regular'}
               color={color as string}
             />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name='batch-processing'
-        options={{
-          tabBarButton: (props) => (
-            <View className='flex-1 items-center justify-center'>
-              <Pressable
-                onPress={props.onPress}
-                onLongPress={props.onLongPress}
-                accessibilityRole='button'
-                accessibilityLabel='Batch processing'
-                className='bg-accent h-10 w-16 items-center justify-center rounded-2xl shadow-lg'
-              >
-                <PlusIcon size={30} color={accentFg} weight='bold' />
-              </Pressable>
-            </View>
           ),
         }}
       />
