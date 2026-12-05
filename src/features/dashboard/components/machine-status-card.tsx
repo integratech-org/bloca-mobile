@@ -32,9 +32,9 @@ const machineStatusCard = tv({
         progressFill: 'bg-danger',
       },
       compacting: {
-        border: 'border-[#8B4513]',
-        phaseText: 'text-[#8B4513]',
-        progressFill: 'bg-[#8B4513]',
+        border: 'border-accent',
+        phaseText: 'text-accent',
+        progressFill: 'bg-accent',
       },
       cooling: {
         border: 'border-info',
@@ -42,9 +42,9 @@ const machineStatusCard = tv({
         progressFill: 'bg-info',
       },
       validating: {
-        border: 'border-muted',
-        phaseText: 'text-muted',
-        progressFill: 'bg-muted',
+        border: 'border-success',
+        phaseText: 'text-success',
+        progressFill: 'bg-success',
       },
     },
   },
@@ -75,7 +75,7 @@ const PHASE_CONFIG: Record<
   },
   compacting: {
     icon: ArrowsInIcon,
-    colorVar: '#8B4513',
+    colorVar: '--color-accent',
     label: 'COMPACTING',
   },
   cooling: {
@@ -85,7 +85,7 @@ const PHASE_CONFIG: Record<
   },
   validating: {
     icon: SpinnerIcon,
-    colorVar: '--color-muted',
+    colorVar: '--color-success',
     label: 'VALIDATING',
   },
 };
@@ -99,14 +99,7 @@ export function MachineStatusCard({ status = mockMachineStatus }: Props) {
   const config = PHASE_CONFIG[status.phase];
   const PhaseIcon = config.icon;
 
-  const isCssVar = config.colorVar.startsWith('--');
-
-  const resolvedVar = useCSSVariable(
-    isCssVar ? config.colorVar : '--color-muted',
-  ) as string;
-  const iconColor = isCssVar ? resolvedVar : config.colorVar;
-
-  const caretColor = useCSSVariable('--color-accent') as string;
+  const iconColor = useCSSVariable(config.colorVar) as string;
 
   return (
     <PressableFeedback className='overflow-hidden rounded-2xl'>
@@ -127,7 +120,7 @@ export function MachineStatusCard({ status = mockMachineStatus }: Props) {
             </View>
 
             <View className='items-end'>
-              <CaretRightIcon size={18} color={caretColor} weight='bold' />
+              <CaretRightIcon size={18} weight='bold' />
               <Typography.Paragraph type='body'>
                 {status.machineId}
               </Typography.Paragraph>

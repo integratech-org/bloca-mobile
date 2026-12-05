@@ -2,7 +2,7 @@ import type { MachineStatus } from '../types';
 
 export const mockMachineStatus: MachineStatus = {
   machineId: 'B-45',
-  phase: 'validating',
+  phase: 'heating',
   progress: 0.65,
 };
 
