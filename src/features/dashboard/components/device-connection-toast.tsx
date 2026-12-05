@@ -4,22 +4,33 @@ import { useCSSVariable } from 'uniwind';
 import { CircleNotchIcon } from 'phosphor-react-native/src/icons/CircleNotch';
 import { PlugsIcon } from 'phosphor-react-native/src/icons/Plugs';
 import { PlugsConnectedIcon } from 'phosphor-react-native/src/icons/PlugsConnected';
+import type { Icon } from 'phosphor-react-native';
+import type { ConnectionStatus, ToastVariant } from '../types';
 
-export type ConnectionStatus = 'connected' | 'connecting' | 'disconnected';
-
-const STATUS = {
+const STATUS_CONFIG: Record<
+  ConnectionStatus,
+  {
+    label: string;
+    variant: ToastVariant;
+    icon: Icon;
+  }
+> = {
   connected: {
     label: 'Connected',
     variant: 'success',
-    Icon: PlugsConnectedIcon,
+    icon: PlugsConnectedIcon,
   },
   connecting: {
     label: 'Connecting',
     variant: 'warning',
-    Icon: CircleNotchIcon,
+    icon: CircleNotchIcon,
   },
-  disconnected: { label: 'Disconnected', variant: 'danger', Icon: PlugsIcon },
-} as const;
+  disconnected: {
+    label: 'Disconnected',
+    variant: 'danger',
+    icon: PlugsIcon,
+  },
+};
 
 export function useDeviceConnectionToast() {
   const { toast } = useToast();
@@ -30,8 +41,9 @@ export function useDeviceConnectionToast() {
   ]) as string[];
 
   return (status: ConnectionStatus, machineId: string) => {
-    const { label, variant, Icon } = STATUS[status];
-    const color = { success, warning, danger }[variant];
+    const { label, variant, icon: Icon } = STATUS_CONFIG[status];
+    const colorMap = { success, warning, danger };
+    const color = colorMap[variant];
 
     toast.show({
       component: (props) => (
