@@ -1,4 +1,5 @@
 import { env } from '@/config/env';
+import { getSessionToken } from './session';
 // import { useNotifications } from '@/components/ui/notifications';
 
 type RequestOptions = {
@@ -33,11 +34,14 @@ async function fetchApi<T>(
 
   const fullUrl = buildUrlWithParams(`${env.API_URL}${url}`, params);
 
+  const token = await getSessionToken();
+
   const response = await fetch(fullUrl, {
     method,
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
+      ...(token ? { 'X-Session-Token': token } : {}),
       ...headers,
     },
     body: body ? JSON.stringify(body) : undefined,
