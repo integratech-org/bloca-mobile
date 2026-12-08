@@ -8,6 +8,7 @@ import {
   Typography,
   Alert,
   FieldError,
+  Spinner,
 } from 'heroui-native';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -23,7 +24,10 @@ import { z } from 'zod';
 import { SessionResponse } from '@/lib/allauth';
 
 export function SignInForm() {
-  const [fg] = useCSSVariable(['--color-foreground']) as string[];
+  const [fg, accentFg] = useCSSVariable([
+    '--color-foreground',
+    '--color-accent-foreground',
+  ]) as string[];
   const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<z.infer<typeof signInInputSchema>>({
@@ -164,7 +168,11 @@ export function SignInForm() {
         className='mt-auto rounded-2xl'
         isDisabled={login.isPending || !form.formState.isDirty}
       >
-        Sign in
+        {login.isPending ? (
+          <Spinner size='md' color={accentFg} />
+        ) : (
+          <Button.Label>Sign in</Button.Label>
+        )}
       </Button>
     </View>
   );
