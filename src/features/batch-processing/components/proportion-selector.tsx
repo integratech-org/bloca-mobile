@@ -10,23 +10,24 @@ interface Props {
 
 export function ProportionSelector({ value, onChange, isDisabled }: Props) {
   return (
-    <View className='flex-row flex-wrap gap-3'>
+    <View className='-m-1.5 flex-row flex-wrap'>
       {PROPORTIONS.map((option) => {
         const selected = value === option;
         return (
-          <Button
-            key={option}
-            variant={selected ? 'primary' : 'secondary'}
-            onPress={() => onChange(option)}
-            isDisabled={isDisabled}
-            className='flex-1 rounded-2xl'
-          >
-            <Button.Label
-              className={selected ? 'text-accent-foreground' : 'text-muted'}
+          <View key={option} className='w-1/2 p-1.5'>
+            <Button
+              variant={selected ? 'primary' : 'secondary'}
+              onPress={() => onChange(option)}
+              isDisabled={isDisabled}
+              className='rounded-2xl'
             >
-              {option}
-            </Button.Label>
-          </Button>
+              <Button.Label
+                className={selected ? 'text-accent-foreground' : 'text-muted'}
+              >
+                {option}
+              </Button.Label>
+            </Button>
+          </View>
         );
       })}
     </View>
