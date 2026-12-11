@@ -20,16 +20,10 @@ export const useOnboardingStore = create<OnboardingState>()(
     {
       name: 'onboarding-storage',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (state) => ({
-        hasCompletedOnboarding: state.hasCompletedOnboarding,
+      partialize: (s) => ({
+        hasCompletedOnboarding: s.hasCompletedOnboarding,
       }),
-      onRehydrateStorage: () => {
-        return (state) => {
-          if (state) {
-            state.setHasHydrated();
-          }
-        };
-      },
+      onRehydrateStorage: () => (s) => s?.setHasHydrated(),
     },
   ),
 );
