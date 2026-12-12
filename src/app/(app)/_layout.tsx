@@ -7,6 +7,8 @@ export const unstable_settings = {
 export default function AppLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name='select-machine' />
+
       <Stack.Screen name='(tabs)' />
       <Stack.Screen name='settings' />
     </Stack>

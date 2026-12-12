@@ -1,5 +1,5 @@
 import { CheckCircleIcon } from 'phosphor-react-native/src/icons/CheckCircle';
-import { BatchStatus } from '../types';
+import { BatchStatus } from './types';
 import { type Icon } from 'phosphor-react-native';
 import { InfoIcon } from 'phosphor-react-native/src/icons/Info';
 import { WarningIcon } from 'phosphor-react-native/src/icons/Warning';
