@@ -7,10 +7,9 @@ import { UserIcon } from 'phosphor-react-native/src/icons/User';
 import { CubeIcon } from 'phosphor-react-native/src/icons/Cube';
 
 export default function TabsLayout() {
-  const [surface, accent, accentFg, muted, border] = useCSSVariable([
+  const [surface, accent, muted, border] = useCSSVariable([
     '--surface',
     '--accent',
-    '--accent-foreground',
     '--muted',
     '--border',
   ]) as string[];
