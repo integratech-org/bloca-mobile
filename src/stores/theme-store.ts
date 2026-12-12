@@ -26,12 +26,8 @@ export const useThemeStore = create<ThemeState>()(
       partialize: (state) => ({
         theme: state.theme,
       }),
-      onRehydrateStorage: () => {
-        return (state) => {
-          if (state) {
-            Uniwind.setTheme(state.theme);
-          }
-        };
+      onRehydrateStorage: () => (s) => {
+        if (s) Uniwind.setTheme(s.theme);
       },
     },
   ),
