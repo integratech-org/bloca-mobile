@@ -1,6 +1,4 @@
 import { useLogout } from '@/lib/auth';
-import { useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
 import { Button, Spinner, Typography } from 'heroui-native';
 import { SignOutIcon } from 'phosphor-react-native/src/icons/SignOut';
 import { View } from 'react-native';
@@ -9,14 +7,7 @@ import { useCSSVariable } from 'uniwind';
 export function SelectMachineHeader() {
   const [fg] = useCSSVariable(['--color-foreground']) as string[];
 
-  const queryClient = useQueryClient();
-
-  const logout = useLogout({
-    onSuccess: () => {
-      queryClient.clear();
-      router.replace('/auth/sign-in');
-    },
-  });
+  const logout = useLogout();
 
   return (
     <View className='flex-row items-center gap-3'>
