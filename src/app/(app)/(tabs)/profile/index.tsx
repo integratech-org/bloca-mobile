@@ -5,7 +5,6 @@ import { ProfileHeader } from '@/features/profile/components/profile-header';
 import { SettingsSection } from '@/features/profile/components/settings-section';
 import { useLogout } from '@/lib/auth';
 import { useThemeStore } from '@/stores/theme-store';
-import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { Button, Spinner } from 'heroui-native';
 import { EnvelopeSimpleIcon } from 'phosphor-react-native/src/icons/EnvelopeSimple';
@@ -33,14 +32,7 @@ export default function ProfileScreen() {
     }, 2000);
   }, []);
 
-  const queryClient = useQueryClient();
-
-  const logout = useLogout({
-    onSuccess: () => {
-      queryClient.clear();
-      router.replace('/auth/sign-in');
-    },
-  });
+  const logout = useLogout();
 
   return (
     <Screen>

@@ -61,7 +61,11 @@ export default function SelectMachineScreen() {
         <Button
           className='rounded-2xl'
           onPress={handleClaimMachine}
-          isDisabled={!currentId || claimMachineMutation.isPending}
+          isDisabled={
+            !currentId ||
+            claimMachineMutation.isPending ||
+            claimMachineMutation.isSuccess
+          }
         >
           {claimMachineMutation.isPending ? (
             <Spinner size='md' color={accentFg} />

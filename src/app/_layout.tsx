@@ -54,15 +54,15 @@ export function RootNavigator() {
     (s) => s.hasCompletedOnboarding,
   );
   const { data: user, isPending } = useUser();
-  const isAppReady = hasHydrated && !isPending;
+  const ready = hasHydrated && !isPending;
 
   useEffect(() => {
-    if (isAppReady) {
+    if (ready) {
       SplashScreen.hideAsync();
     }
-  }, [isAppReady]);
+  }, [ready]);
 
-  if (!isAppReady) {
+  if (!ready) {
     return null;
   }
 
