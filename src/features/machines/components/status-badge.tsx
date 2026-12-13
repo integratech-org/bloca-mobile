@@ -1,7 +1,7 @@
 import { tv, Typography } from 'heroui-native';
-import { MachineStatus } from '../types';
 import { View } from 'react-native';
 import { STATUS_CONFIG } from '../constants';
+import { MachineSelectStatus } from '@/client';
 
 const badge = tv({
   slots: {
@@ -17,7 +17,7 @@ const badge = tv({
   },
 });
 
-export function StatusBadge({ status }: { status: MachineStatus }) {
+export function StatusBadge({ status }: { status: MachineSelectStatus }) {
   const { label } = STATUS_CONFIG[status];
   const { root, text } = badge({ status });
 

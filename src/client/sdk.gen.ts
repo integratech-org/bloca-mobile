@@ -10,6 +10,7 @@ import type {
 import { client } from './client.gen';
 import type {
   MachineClaimMachineSessionData,
+  MachineClaimMachineSessionErrors,
   MachineClaimMachineSessionResponses,
   MachineCreateMachineData,
   MachineCreateMachineResponses,
@@ -203,10 +204,14 @@ export const machineClaimMachineSession = <
   ThrowOnError extends boolean = false,
 >(
   options: Options<MachineClaimMachineSessionData, ThrowOnError>,
-): RequestResult<MachineClaimMachineSessionResponses, unknown, ThrowOnError> =>
+): RequestResult<
+  MachineClaimMachineSessionResponses,
+  MachineClaimMachineSessionErrors,
+  ThrowOnError
+> =>
   (options.client ?? client).post<
     MachineClaimMachineSessionResponses,
-    unknown,
+    MachineClaimMachineSessionErrors,
     ThrowOnError
   >({
     security: [

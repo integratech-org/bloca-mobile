@@ -2,6 +2,7 @@ import { configureAuth } from 'react-query-auth';
 import { getAuth, login, logout, type LoginPayload } from './allauth';
 import { z } from 'zod';
 import { removeSessionToken } from './session';
+import { machineEndMachineSession } from '@/client';
 
 export const userKey = ['authenticated-user'] as const;
 
@@ -25,6 +26,7 @@ async function loginFn(payload: LoginPayload) {
 }
 
 async function logoutFn() {
+  await machineEndMachineSession();
   await logout();
   await removeSessionToken();
 }

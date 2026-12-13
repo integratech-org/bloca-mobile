@@ -2,11 +2,11 @@ import { Logo } from '@/components/logo';
 import { Button, Checkbox, Typography } from 'heroui-native';
 import { View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
-import { Machine } from '../types';
 import { StatusBadge } from './status-badge';
+import { MachineSelectOut } from '@/client';
 
 interface Props {
-  machine: Machine;
+  machine: MachineSelectOut;
   selected: boolean;
   onPress: (id: string) => void;
 }
@@ -17,7 +17,7 @@ export function MachineCard({ machine, selected, onPress }: Props) {
   return (
     <Button
       variant='outline'
-      onPress={() => onPress(machine.id)}
+      onPress={() => onPress(machine.id!)}
       className={`h-auto flex-row items-center justify-start gap-3 rounded-2xl px-4 py-3 ${
         selected ? 'border-accent bg-accent/10' : 'border-border bg-background'
       }`}
@@ -40,7 +40,7 @@ export function MachineCard({ machine, selected, onPress }: Props) {
       <View pointerEvents='none'>
         <Checkbox
           isSelected={selected}
-          onSelectedChange={() => onPress(machine.id)}
+          onSelectedChange={() => onPress(machine.id!)}
           className='size-7 rounded-full'
         />
       </View>
