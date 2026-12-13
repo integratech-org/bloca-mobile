@@ -36,7 +36,6 @@ export function SignInForm() {
   });
 
   const login = useLogin({
-    onSuccess: () => router.replace('/(app)/select-machine'),
     onError: (error) => {
       const res = error as unknown as SessionResponse;
 
@@ -164,7 +163,7 @@ export function SignInForm() {
 
       {/* Login Button*/}
       <Button
-        onPress={() => login.mutate(form.getValues())}
+        onPress={form.handleSubmit((v) => login.mutate(v))}
         className='mt-auto rounded-2xl'
         isDisabled={login.isPending || !form.formState.isDirty}
       >
