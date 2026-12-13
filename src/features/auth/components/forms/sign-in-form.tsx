@@ -164,7 +164,7 @@ export function SignInForm() {
 
       {/* Login Button*/}
       <Button
-        onPress={() => login.mutate(form.getValues())}
+        onPress={form.handleSubmit((v) => login.mutate(v))}
         className='mt-auto rounded-2xl'
         isDisabled={login.isPending || !form.formState.isDirty}
       >
