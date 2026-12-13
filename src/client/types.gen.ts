@@ -224,6 +224,16 @@ export type MachineSessionOut = {
 };
 
 /**
+ * ErrorOut
+ */
+export type ErrorOut = {
+  /**
+   * Detail
+   */
+  detail: string;
+};
+
+/**
  * ClaimMachineSessionIn
  */
 export type ClaimMachineSessionIn = {
@@ -565,6 +575,20 @@ export type MachineClaimMachineSessionData = {
   query?: never;
   url: '/api/machines/session/';
 };
+
+export type MachineClaimMachineSessionErrors = {
+  /**
+   * Not Found
+   */
+  404: ErrorOut;
+  /**
+   * Conflict
+   */
+  409: ErrorOut;
+};
+
+export type MachineClaimMachineSessionError =
+  MachineClaimMachineSessionErrors[keyof MachineClaimMachineSessionErrors];
 
 export type MachineClaimMachineSessionResponses = {
   /**

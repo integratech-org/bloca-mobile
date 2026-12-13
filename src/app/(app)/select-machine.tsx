@@ -1,18 +1,38 @@
 import { Screen } from '@/components/screen';
-import { MachineList } from '@/features/select-machine/components/machine-list';
-import { SelectMachineHeader } from '@/features/select-machine/components/select-machine-header';
-import { mockMachines } from '@/features/select-machine/data/mock-machines';
+import { useClaimMachine } from '@/features/machines/api/claim-machine';
+import { useCurrentSession } from '@/features/machines/api/get-current-session';
+import { useGetMachinesSelectable } from '@/features/machines/api/get-selectable-machines';
+import { MachineList } from '@/features/machines/components/machine-list';
+import { SelectMachineHeader } from '@/features/machines/components/select-machine-header';
 import { router } from 'expo-router';
-import { Button, Typography } from 'heroui-native';
+import { Button, Spinner, Typography } from 'heroui-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 
 export default function SelectMachineScreen() {
+  const { data: machines = [] } = useGetMachinesSelectable();
+  const { data: session } = useCurrentSession();
   const [selectedMachineId, setSelectedMachineId] = useState<string | null>(
     null,
   );
 
-  const selected = mockMachines?.find((m) => m.id === selectedMachineId);
+  const currentId = selectedMachineId ?? session?.machine_id ?? null;
+  const selected = machines.find((m) => m.id === currentId);
+
+  const claimMachineMutation = useClaimMachine({
+    mutationConfig: {
+      onSuccess: () => router.replace('/(app)/(tabs)/(dashboard)'),
+    },
+  });
+
+  const handleClaimMachine = () => {
+    if (!selectedMachineId) return;
+    if (currentId === session?.machine_id) {
+      router.replace('/(app)/(tabs)/(dashboard)');
+      return;
+    }
+    claimMachineMutation.mutate({ machine_id: currentId! });
+  };
 
   return (
     <Screen edges={['top', 'left', 'right', 'bottom']}>
@@ -28,6 +48,7 @@ export default function SelectMachineScreen() {
 
         <View className='flex-1'>
           <MachineList
+            machines={machines}
             selectedId={selectedMachineId}
             onSelect={setSelectedMachineId}
           />
@@ -35,11 +56,16 @@ export default function SelectMachineScreen() {
 
         <Button
           className='rounded-2xl'
-          onPress={() => router.push('/(app)/(tabs)/(dashboard)')}
+          onPress={handleClaimMachine}
+          isDisabled={!currentId || claimMachineMutation.isPending}
         >
-          <Button.Label>
-            {selected ? `Continue with ${selected.name}` : 'Select a machine'}
-          </Button.Label>
+          {claimMachineMutation.isPending ? (
+            <Spinner />
+          ) : (
+            <Button.Label>
+              {selected ? `Continue with ${selected.name}` : 'Select a machine'}
+            </Button.Label>
+          )}
         </Button>
       </View>
     </Screen>
