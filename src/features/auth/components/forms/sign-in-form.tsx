@@ -36,7 +36,6 @@ export function SignInForm() {
   });
 
   const login = useLogin({
-    onSuccess: () => router.replace('/(app)/select-machine'),
     onError: (error) => {
       const res = error as unknown as SessionResponse;
 
