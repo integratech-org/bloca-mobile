@@ -6,10 +6,12 @@ import { MachineList } from '@/features/machines/components/machine-list';
 import { SelectMachineHeader } from '@/features/machines/components/select-machine-header';
 import { router } from 'expo-router';
 import { Button, Spinner, Typography } from 'heroui-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
+import { useCSSVariable } from 'uniwind';
 
 export default function SelectMachineScreen() {
+  const [accentFg] = useCSSVariable(['--color-accent-foreground']) as string[];
   const { data: machines = [] } = useGetMachinesSelectable();
   const { data: session } = useCurrentSession();
   const [selectedMachineId, setSelectedMachineId] = useState<string | null>(
@@ -19,19 +21,21 @@ export default function SelectMachineScreen() {
   const currentId = selectedMachineId ?? session?.machine_id ?? null;
   const selected = machines.find((m) => m.id === currentId);
 
-  const claimMachineMutation = useClaimMachine({
-    mutationConfig: {
-      onSuccess: () => router.replace('/(app)/(tabs)/(dashboard)'),
-    },
-  });
+  const claimMachineMutation = useClaimMachine();
+
+  useEffect(() => {
+    if (claimMachineMutation.isSuccess && session) {
+      router.replace('/(app)/(tabs)/(dashboard)');
+    }
+  }, [claimMachineMutation.isSuccess, session]);
 
   const handleClaimMachine = () => {
-    if (!selectedMachineId) return;
+    if (!currentId) return;
     if (currentId === session?.machine_id) {
       router.replace('/(app)/(tabs)/(dashboard)');
       return;
     }
-    claimMachineMutation.mutate({ machine_id: currentId! });
+    claimMachineMutation.mutate({ machine_id: currentId });
   };
 
   return (
@@ -49,7 +53,7 @@ export default function SelectMachineScreen() {
         <View className='flex-1'>
           <MachineList
             machines={machines}
-            selectedId={selectedMachineId}
+            selectedId={currentId}
             onSelect={setSelectedMachineId}
           />
         </View>
@@ -60,7 +64,7 @@ export default function SelectMachineScreen() {
           isDisabled={!currentId || claimMachineMutation.isPending}
         >
           {claimMachineMutation.isPending ? (
-            <Spinner />
+            <Spinner size='md' color={accentFg} />
           ) : (
             <Button.Label>
               {selected ? `Continue with ${selected.name}` : 'Select a machine'}

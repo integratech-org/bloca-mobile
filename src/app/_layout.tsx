@@ -16,10 +16,11 @@ import {
 } from '@expo-google-fonts/inter';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { useEffect } from 'react';
+import { queryConfig } from '@/lib/react-query';
 
 SplashScreen.preventAutoHideAsync();
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({ defaultOptions: queryConfig });
 
 export default function Root() {
   const [fontsLoaded] = useFonts({
