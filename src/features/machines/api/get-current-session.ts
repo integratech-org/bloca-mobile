@@ -25,13 +25,13 @@ export const getCurrentSessionQueryOptions = () => {
   });
 };
 
-type UseGetCurrentSessionOptions = {
+type UseCurrentSessionOptions = {
   queryConfig?: QueryConfig<typeof getCurrentSessionQueryOptions>;
 };
 
 export const useCurrentSession = ({
   queryConfig,
-}: UseGetCurrentSessionOptions = {}) => {
+}: UseCurrentSessionOptions = {}) => {
   return useQuery({
     ...getCurrentSessionQueryOptions(),
     ...queryConfig,
