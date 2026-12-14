@@ -1,5 +1,5 @@
 import { FlatList, View } from 'react-native';
-import { materials } from '../constants/materials';
+import { materials } from '../constants';
 import { MaterialExampleCard } from './material-example-card';
 
 export function MaterialExampleList() {

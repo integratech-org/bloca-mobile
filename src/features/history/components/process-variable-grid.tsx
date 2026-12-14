@@ -1,6 +1,6 @@
-import type { ProcessVariableKey } from '@/constants/process-variable-info';
 import { View } from 'react-native';
 import ProcessVariableTile from './process-variable-tile';
+import { ProcessVariableKey } from '../constants';
 
 interface TileItem {
   variable: ProcessVariableKey;

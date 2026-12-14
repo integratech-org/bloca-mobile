@@ -2,13 +2,12 @@ import { Screen } from '@/components/screen';
 import { StyledRefreshControl } from '@/components/styled-refresh-control';
 import { BatchDetailsSection } from '@/features/history/components/batch-details-section';
 import { MaterialCompositionCard } from '@/features/history/components/material-composition-card';
-import { OperatorCard } from '@/features/history/components/operator-card';
 import { PredictedStrengthCard } from '@/features/history/components/predicted-strength-card';
 import { ProcessVariableDetailSheet } from '@/features/history/components/process-variable-detail-sheet';
 import { StatusCard } from '@/features/history/components/status-card';
 import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
 export default function QualityReportScreen() {
