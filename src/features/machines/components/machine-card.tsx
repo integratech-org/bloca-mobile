@@ -14,6 +14,9 @@ interface Props {
 export function MachineCard({ machine, selected, onPress }: Props) {
   const [accent, muted] = useCSSVariable(['--accent', '--muted']) as string[];
 
+  const isSelectable =
+    machine.status === 'available' || machine.status === 'offline';
+
   return (
     <Button
       variant='outline'
@@ -21,11 +24,12 @@ export function MachineCard({ machine, selected, onPress }: Props) {
       className={`h-auto flex-row items-center justify-start gap-3 rounded-2xl px-4 py-3 ${
         selected ? 'border-accent bg-accent/10' : 'border-border bg-background'
       }`}
+      isDisabled={!isSelectable}
     >
       <Logo
         width={48}
         height={48}
-        color={machine?.status === 'available' ? accent : muted}
+        color={selected || machine?.status === 'available' ? accent : muted}
       />
 
       {/* text */}
