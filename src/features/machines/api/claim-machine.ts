@@ -11,13 +11,10 @@ import { getCurrentSessionQueryOptions } from './get-current-session';
 export const claimMachine = async ({
   machine_id,
 }: ClaimMachineSessionIn): Promise<MachineSessionOut> => {
-  const { data, error } = await machineClaimMachineSession({
+  const { data } = await machineClaimMachineSession({
     body: { machine_id },
+    throwOnError: true,
   });
-
-  if (error) {
-    throw new Error(error.detail);
-  }
 
   return data;
 };

@@ -11,4 +11,5 @@ export const createClientConfig: CreateClientConfig = (config) => ({
     if (token) request.headers.set('X-Session-Token', token);
     return fetch(request);
   },
+  throwOnError: true,
 });

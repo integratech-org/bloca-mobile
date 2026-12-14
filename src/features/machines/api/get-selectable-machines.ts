@@ -1,13 +1,9 @@
-import { ErrorOut, machineGetSelectableMachines } from '@/client';
+import { machineGetSelectableMachines } from '@/client';
 import { QueryConfig } from '@/lib/react-query';
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
 export const getMachinesSelectable = async () => {
-  const { data, error } = await machineGetSelectableMachines();
-
-  if (error) {
-    throw new Error((error as ErrorOut).detail);
-  }
+  const { data } = await machineGetSelectableMachines();
 
   return data;
 };
