@@ -1,6 +1,6 @@
 import { Section } from '@/components/section';
 import { Surface } from 'heroui-native';
-import { steps } from '../constants/steps';
+import { steps } from '../constants';
 import { InstructionStep } from './instruction-step';
 import { InfoIcon } from 'phosphor-react-native/src/icons/Info';
 

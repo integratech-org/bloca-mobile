@@ -1,8 +1,8 @@
 import { BottomSheet, Typography, Separator } from 'heroui-native';
 import { View } from 'react-native';
 import { useProcessVariableSheetStore } from '../stores/process-variable-sheet-store';
-import { PROCESS_VARIABLE_INFO } from '@/constants/process-variable-info';
 import { useCSSVariable } from 'uniwind';
+import { PROCESS_VARIABLE_INFO } from '../constants';
 
 export function ProcessVariableDetailSheet() {
   const [muted] = useCSSVariable(['--color-muted']) as string[];

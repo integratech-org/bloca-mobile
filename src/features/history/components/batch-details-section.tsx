@@ -1,6 +1,6 @@
 import { useProcessVariableSheetStore } from '../stores/process-variable-sheet-store';
 import { Section } from '@/components/section';
-import ProcessVariableGrid from '@/components/process-variable/process-variable-grid';
+import ProcessVariableGrid from './process-variable-grid';
 
 interface Props {
   maxTemp: number;
