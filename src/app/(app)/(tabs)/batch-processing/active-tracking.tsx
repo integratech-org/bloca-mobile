@@ -5,6 +5,7 @@ import { LiveReadingsGrid } from '@/features/batch-processing/components/live-re
 import { PhaseCard } from '@/features/batch-processing/components/phase-card';
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
+import { mockPhaseProgress } from '@/features/batch-processing/data/mock-phase-progress';
 
 export default function ActiveTrackingScreen() {
   const [isKillPowerDialogOpen, setIsKillPowerDialogOpen] = useState(false);
@@ -15,7 +16,7 @@ export default function ActiveTrackingScreen() {
         contentContainerClassName='p-4 gap-6'
         showsVerticalScrollIndicator={false}
       >
-        <PhaseCard />
+        <PhaseCard phaseProgress={mockPhaseProgress} />
         <LiveReadingsGrid
           maxTemp={120}
           peakPressure={30}
