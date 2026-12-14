@@ -3,7 +3,10 @@ import { StyledRefreshControl } from '@/components/styled-refresh-control';
 import { BatchSummaryCard } from '@/features/dashboard/components/batch-summary-card';
 import { LiveSensorFeedsSection } from '@/features/dashboard/components/live-sensor-feeds-section';
 import { MachineStatusCard } from '@/features/dashboard/components/machine-status-card';
-import { useCallback, useState } from 'react';
+import { DeviceConnectionCard } from '@/features/dashboard/components/device-connection-card';
+import { useDeviceConnectionToast } from '@/features/dashboard/components/device-connection-toast';
+import type { ConnectionStatus } from '@/features/dashboard/types';
+import { useCallback, useState, useEffect, useRef } from 'react';
 import { ScrollView } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
@@ -17,6 +20,18 @@ export default function DashboardScreen() {
       setRefreshing(false);
     }, 2000);
   }, []);
+
+  const showConnectionToast = useDeviceConnectionToast();
+  const [status, setStatus] = useState<ConnectionStatus>('connected');
+  const prevStatusRef = useRef<ConnectionStatus>(status);
+
+  useEffect(() => {
+    // Only show toast on status change, not on initial mount
+    if (prevStatusRef.current !== status) {
+      showConnectionToast(status, 'BLOCA-machine01');
+      prevStatusRef.current = status;
+    }
+  }, [status, showConnectionToast]);
 
   return (
     <Screen>
@@ -34,6 +49,7 @@ export default function DashboardScreen() {
         }
       >
         <MachineStatusCard />
+        <DeviceConnectionCard status={status} machineId='BLOCA-machine01' />
         <LiveSensorFeedsSection />
         <BatchSummaryCard />
       </ScrollView>
