@@ -1,6 +1,14 @@
 import { z } from 'zod';
 
-export const proportionSchema = z.enum(['60/40', '70/30']);
+export const proportionSchema = z.enum([
+  '30/70',
+  '40/60',
+  '50/50',
+  '60/40',
+  '70/30',
+  '80/20',
+]);
+
 export type Proportion = z.infer<typeof proportionSchema>;
 
 export const PROPORTIONS = proportionSchema.options;

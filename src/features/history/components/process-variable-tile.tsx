@@ -1,9 +1,6 @@
 import { Card, cn, PressableFeedback, Typography } from 'heroui-native';
 import { View } from 'react-native';
-import {
-  PROCESS_VARIABLE_INFO,
-  ProcessVariableKey,
-} from '@/constants/process-variable-info';
+import { PROCESS_VARIABLE_INFO, ProcessVariableKey } from '../constants';
 import { useCSSVariable } from 'uniwind';
 
 interface Props {

@@ -1,10 +1,35 @@
+import { CheckCircleIcon } from 'phosphor-react-native/src/icons/CheckCircle';
+import { BatchStatus } from './types';
 import { type Icon } from 'phosphor-react-native';
+import { InfoIcon } from 'phosphor-react-native/src/icons/Info';
+import { WarningIcon } from 'phosphor-react-native/src/icons/Warning';
 import { ThermometerIcon } from 'phosphor-react-native/src/icons/Thermometer';
 import { GaugeIcon } from 'phosphor-react-native/src/icons/Gauge';
 import { FireIcon } from 'phosphor-react-native/src/icons/Fire';
 import { SnowflakeIcon } from 'phosphor-react-native/src/icons/Snowflake';
 import { ArrowLineDownIcon } from 'phosphor-react-native/src/icons/ArrowLineDown';
 import { LightningIcon } from 'phosphor-react-native/src/icons/Lightning';
+
+export const STATUS_CONFIG: Record<
+  BatchStatus,
+  { listLabel: string; reportLabel: string; icon: Icon }
+> = {
+  pass: {
+    listLabel: 'Pass',
+    reportLabel: 'Accepted',
+    icon: CheckCircleIcon,
+  },
+  suggestion: {
+    listLabel: 'Suggestion',
+    reportLabel: 'Needs review',
+    icon: InfoIcon,
+  },
+  fail: {
+    listLabel: 'Fail',
+    reportLabel: 'Rejected',
+    icon: WarningIcon,
+  },
+};
 
 interface ProcessVariableInfo {
   label: string;

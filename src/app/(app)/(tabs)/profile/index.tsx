@@ -3,9 +3,10 @@ import { StyledRefreshControl } from '@/components/styled-refresh-control';
 import { THEME_OPTIONS } from '@/constants/theme';
 import { ProfileHeader } from '@/features/profile/components/profile-header';
 import { SettingsSection } from '@/features/profile/components/settings-section';
+import { useLogout } from '@/lib/auth';
 import { useThemeStore } from '@/stores/theme-store';
 import { router } from 'expo-router';
-import { Button } from 'heroui-native';
+import { Button, Spinner } from 'heroui-native';
 import { EnvelopeSimpleIcon } from 'phosphor-react-native/src/icons/EnvelopeSimple';
 import { LockIcon } from 'phosphor-react-native/src/icons/Lock';
 import { MapPinIcon } from 'phosphor-react-native/src/icons/MapPin';
@@ -30,6 +31,8 @@ export default function ProfileScreen() {
       setRefreshing(false);
     }, 2000);
   }, []);
+
+  const logout = useLogout();
 
   return (
     <Screen>
@@ -94,10 +97,17 @@ export default function ProfileScreen() {
         <Button
           variant='danger-soft'
           className='rounded-2xl'
-          onPress={() => router.push('/auth/sign-in')}
+          onPress={() => logout.mutate({})}
+          isDisabled={logout.isPending}
         >
-          <SignOutIcon size={20} weight='bold' color={dangerSoftFg} />
-          <Button.Label>Log out</Button.Label>
+          {logout.isPending ? (
+            <Spinner size='md' color={dangerSoftFg} />
+          ) : (
+            <>
+              <SignOutIcon size={20} weight='bold' color={dangerSoftFg} />
+              <Button.Label>Sign out</Button.Label>
+            </>
+          )}
         </Button>
       </ScrollView>
     </Screen>

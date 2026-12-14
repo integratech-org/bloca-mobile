@@ -1,3 +1,4 @@
+import { type Icon } from 'phosphor-react-native';
 export type BatchStatus = 'pass' | 'suggestion' | 'fail';
 
 export interface BatchLog {
@@ -7,4 +8,11 @@ export interface BatchLog {
   weight: number;
   operator: string;
   status: BatchStatus;
+}
+
+export interface MetricConfig {
+  id: string;
+  label: string;
+  unit: string;
+  icon: Icon;
 }

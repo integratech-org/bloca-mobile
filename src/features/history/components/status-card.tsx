@@ -2,7 +2,7 @@ import { Card, tv, Typography } from 'heroui-native';
 import { BatchStatus } from '../types';
 import { View } from 'react-native';
 import { format, parseISO } from 'date-fns';
-import { STATUS_CONFIG } from '../constants/status-config';
+import { STATUS_CONFIG } from '../constants';
 import { StatusIcon } from './status-icon';
 
 const header = tv({
