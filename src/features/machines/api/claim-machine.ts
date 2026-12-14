@@ -13,9 +13,10 @@ export const claimMachine = async ({
 }: ClaimMachineSessionIn): Promise<MachineSessionOut> => {
   const { data } = await machineClaimMachineSession({
     body: { machine_id },
+    throwOnError: true,
   });
 
-  return data!;
+  return data;
 };
 
 type UseClaimMachineOptions = {
