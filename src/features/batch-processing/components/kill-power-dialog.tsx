@@ -1,7 +1,7 @@
 import { Button, Dialog } from 'heroui-native';
 import { View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
-import { WarningIcon } from 'phosphor-react-native/src/icons/Warning';
+import { WarningOctagonIcon } from 'phosphor-react-native/src/icons/WarningOctagon';
 
 interface Props {
   isOpen: boolean;
@@ -19,7 +19,7 @@ export function KillPowerDialog({ isOpen, onOpenChange }: Props) {
           {/* alert icon */}
           <View className='w-full items-center justify-center'>
             <View className='bg-danger/10 size-16 items-center justify-center rounded-full'>
-              <WarningIcon size={32} color={danger} weight='bold' />
+              <WarningOctagonIcon size={32} color={danger} weight='bold' />
             </View>
           </View>
 

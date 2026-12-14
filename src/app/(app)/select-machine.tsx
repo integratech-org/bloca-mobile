@@ -3,7 +3,9 @@ import { useClaimMachine } from '@/features/machines/api/claim-machine';
 import { useCurrentSession } from '@/features/machines/api/get-current-session';
 import { useGetMachinesSelectable } from '@/features/machines/api/get-selectable-machines';
 import { MachineList } from '@/features/machines/components/machine-list';
+import { OfflineMachineDialog } from '@/features/machines/components/offline-machine-dialog';
 import { SelectMachineHeader } from '@/features/machines/components/select-machine-header';
+import { useOfflineMachineDialogStore } from '@/features/machines/stores/offline-machine-dialog-store';
 import { router } from 'expo-router';
 import { Button, Spinner, Typography } from 'heroui-native';
 import { useEffect, useState } from 'react';
@@ -29,10 +31,16 @@ export default function SelectMachineScreen() {
     }
   }, [claimMachineMutation.isSuccess, session]);
 
+  const openMachineOfflineDialog = useOfflineMachineDialogStore((s) => s.open);
+
   const handleClaimMachine = () => {
     if (!currentId) return;
     if (currentId === session?.machine_id) {
       router.replace('/(app)/(tabs)/(dashboard)');
+      return;
+    }
+    if (selected?.status === 'offline') {
+      openMachineOfflineDialog(selected);
       return;
     }
     claimMachineMutation.mutate({ machine_id: currentId });
@@ -76,6 +84,10 @@ export default function SelectMachineScreen() {
           )}
         </Button>
       </View>
+
+      <OfflineMachineDialog
+        onConfirm={(id) => claimMachineMutation.mutate({ machine_id: id })}
+      />
     </Screen>
   );
 }
