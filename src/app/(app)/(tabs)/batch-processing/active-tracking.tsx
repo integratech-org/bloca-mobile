@@ -7,6 +7,7 @@ import { useMachineTelemetry } from '@/features/machines/api/get-machine-telemet
 import { format } from 'date-fns';
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
+import { mockPhaseProgress } from '@/features/batch-processing/data/mock-phase-progress';
 
 export default function ActiveTrackingScreen() {
   const [isKillPowerDialogOpen, setIsKillPowerDialogOpen] = useState(false);
@@ -37,7 +38,7 @@ export default function ActiveTrackingScreen() {
         contentContainerClassName='p-4 gap-6'
         showsVerticalScrollIndicator={false}
       >
-        <PhaseCard />
+        <PhaseCard phaseProgress={mockPhaseProgress} />
         <LiveReadingsSection
           data={{
             temp_c: telemetry?.temp_c ?? 0,
