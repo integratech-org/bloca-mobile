@@ -6,7 +6,6 @@ import { OnboardingHeader } from '@/features/onboarding/components/onboarding-he
 import { SafetySlide } from '@/features/onboarding/components/safety-slide';
 import { WelcomeSlide } from '@/features/onboarding/components/welcome-slide';
 import { useOnboardingStore } from '@/features/onboarding/stores/onboarding-store';
-import { router } from 'expo-router';
 import { Button } from 'heroui-native';
 import { useRef, useState } from 'react';
 import { View, Animated, FlatList, useWindowDimensions } from 'react-native';
@@ -31,7 +30,6 @@ export default function OnboardingScreen() {
   const goTo = (i: number) => flatListRef.current?.scrollToIndex({ index: i });
   const finish = () => {
     completeOnboarding();
-    router.push('/auth/sign-in');
   };
 
   return (

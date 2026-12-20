@@ -16,10 +16,11 @@ import {
 } from '@expo-google-fonts/inter';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { useEffect } from 'react';
+import { queryConfig } from '@/lib/react-query';
 
 SplashScreen.preventAutoHideAsync();
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({ defaultOptions: queryConfig });
 
 export default function Root() {
   const [fontsLoaded] = useFonts({
@@ -53,15 +54,15 @@ export function RootNavigator() {
     (s) => s.hasCompletedOnboarding,
   );
   const { data: user, isPending } = useUser();
-  const isAppReady = hasHydrated && !isPending;
+  const ready = hasHydrated && !isPending;
 
   useEffect(() => {
-    if (isAppReady) {
+    if (ready) {
       SplashScreen.hideAsync();
     }
-  }, [isAppReady]);
+  }, [ready]);
 
-  if (!isAppReady) {
+  if (!ready) {
     return null;
   }
 

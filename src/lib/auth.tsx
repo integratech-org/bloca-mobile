@@ -2,6 +2,8 @@ import { configureAuth } from 'react-query-auth';
 import { getAuth, login, logout, type LoginPayload } from './allauth';
 import { z } from 'zod';
 import { removeSessionToken } from './session';
+import { machineEndMachineSession } from '@/client';
+import { useQueryClient } from '@tanstack/react-query';
 
 export const userKey = ['authenticated-user'] as const;
 
@@ -25,6 +27,7 @@ async function loginFn(payload: LoginPayload) {
 }
 
 async function logoutFn() {
+  await machineEndMachineSession();
   await logout();
   await removeSessionToken();
 }
@@ -41,5 +44,17 @@ const authConfig = {
   registerFn,
 };
 
-export const { useUser, useLogin, useLogout, AuthLoader } =
-  configureAuth(authConfig);
+const auth = configureAuth(authConfig);
+export const { useUser, useLogin, AuthLoader } = auth;
+
+export function useLogout() {
+  const queryClient = useQueryClient();
+
+  return auth.useLogout({
+    onSuccess: () => {
+      queryClient.removeQueries({
+        predicate: (query) => query.queryKey[0] !== userKey[0],
+      });
+    },
+  });
+}

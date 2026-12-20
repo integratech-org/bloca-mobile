@@ -1,6 +1,6 @@
-import { MachineStatus } from './types';
+import { MachineSelectStatus } from '@/client';
 
-export const STATUS_CONFIG: Record<MachineStatus, { label: string }> = {
+export const STATUS_CONFIG: Record<MachineSelectStatus, { label: string }> = {
   available: {
     label: 'Available',
   },
