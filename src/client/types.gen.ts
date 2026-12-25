@@ -298,6 +298,26 @@ export type MachineIssueTokenOut = {
 };
 
 /**
+ * CommandOut
+ */
+export type CommandOut = {
+  /**
+   * Command Id
+   */
+  command_id: string;
+};
+
+/**
+ * StartCommandIn
+ */
+export type StartCommandIn = {
+  /**
+   * Ldpe Pct
+   */
+  ldpe_pct: number;
+};
+
+/**
  * RoleEnum
  */
 export type RoleEnum = 'system_admin' | 'admin' | 'operator';
@@ -360,6 +380,10 @@ export type PaginatedResponseSchemaUserOut = {
  */
 export type UserOut = {
   role?: RoleEnum | null;
+  /**
+   * Avatar
+   */
+  avatar: string;
   /**
    * ID
    */
@@ -446,6 +470,125 @@ export type UserCreateIn = {
    * Role of the user
    */
   role: RoleEnum;
+};
+
+/**
+ * GroupOut
+ */
+export type GroupOut = {
+  /**
+   * Id
+   */
+  id: number;
+  /**
+   * Name
+   */
+  name: string;
+};
+
+/**
+ * MeOut
+ */
+export type MeOut = {
+  /**
+   * Id
+   */
+  id: number;
+  /**
+   * Username
+   */
+  username: string;
+  /**
+   * Email
+   */
+  email: string;
+  role: RoleEnum | null;
+  /**
+   * Phone Number
+   */
+  phone_number: string | null;
+  /**
+   * Avatar
+   */
+  avatar: string | null;
+  /**
+   * First Name
+   */
+  first_name: string;
+  /**
+   * Last Name
+   */
+  last_name: string;
+  /**
+   * Full Name
+   */
+  full_name: string;
+  /**
+   * Address Line
+   */
+  address_line: string | null;
+  /**
+   * Barangay
+   */
+  barangay: string | null;
+  /**
+   * City Municipality
+   */
+  city_municipality: string | null;
+  /**
+   * Province
+   */
+  province: string | null;
+  /**
+   * Is Superuser
+   */
+  is_superuser: boolean;
+  /**
+   * Is Staff
+   */
+  is_staff: boolean;
+  /**
+   * Is Active
+   */
+  is_active: boolean;
+  /**
+   * Groups
+   */
+  groups: GroupOut[];
+  /**
+   * User Permissions
+   */
+  user_permissions: string[];
+};
+
+/**
+ * MeUpdateIn
+ */
+export type MeUpdateIn = {
+  /**
+   * Address Line
+   *
+   * Address line
+   */
+  address_line?: string;
+  /**
+   * Barangay
+   *
+   * Barangay
+   */
+  barangay?: string;
+  /**
+   * City Municipality
+   *
+   * City or municipality
+   */
+  city_municipality?: string;
+  /**
+   * Province
+   *
+   * Province
+   */
+  province?: string;
 };
 
 export type MachineGetMachinesData = {
@@ -754,6 +897,86 @@ export type MachineRevokeTokenResponses = {
 export type MachineRevokeTokenResponse =
   MachineRevokeTokenResponses[keyof MachineRevokeTokenResponses];
 
+export type MachineStartMachineData = {
+  body: StartCommandIn;
+  path: {
+    /**
+     * Machine Id
+     */
+    machine_id: string;
+  };
+  query?: never;
+  url: '/api/machines/{machine_id}/commands/start/';
+};
+
+export type MachineStartMachineErrors = {
+  /**
+   * Forbidden
+   */
+  403: ErrorOut;
+  /**
+   * Not Found
+   */
+  404: ErrorOut;
+  /**
+   * Conflict
+   */
+  409: ErrorOut;
+};
+
+export type MachineStartMachineError =
+  MachineStartMachineErrors[keyof MachineStartMachineErrors];
+
+export type MachineStartMachineResponses = {
+  /**
+   * Accepted
+   */
+  202: CommandOut;
+};
+
+export type MachineStartMachineResponse =
+  MachineStartMachineResponses[keyof MachineStartMachineResponses];
+
+export type MachineStopMachineData = {
+  body?: never;
+  path: {
+    /**
+     * Machine Id
+     */
+    machine_id: string;
+  };
+  query?: never;
+  url: '/api/machines/{machine_id}/commands/stop/';
+};
+
+export type MachineStopMachineErrors = {
+  /**
+   * Forbidden
+   */
+  403: ErrorOut;
+  /**
+   * Not Found
+   */
+  404: ErrorOut;
+  /**
+   * Conflict
+   */
+  409: ErrorOut;
+};
+
+export type MachineStopMachineError =
+  MachineStopMachineErrors[keyof MachineStopMachineErrors];
+
+export type MachineStopMachineResponses = {
+  /**
+   * Accepted
+   */
+  202: CommandOut;
+};
+
+export type MachineStopMachineResponse =
+  MachineStopMachineResponses[keyof MachineStopMachineResponses];
+
 export type MachineStreamData = {
   body?: never;
   path: {
@@ -763,7 +986,7 @@ export type MachineStreamData = {
     machine_id: string;
   };
   query?: never;
-  url: '/api/machines/{machine_id}/stream/';
+  url: '/api/machines/{machine_id}/events/';
 };
 
 export type MachineStreamResponses = {
@@ -843,6 +1066,78 @@ export type UsersCreateUserResponses = {
 
 export type UsersCreateUserResponse =
   UsersCreateUserResponses[keyof UsersCreateUserResponses];
+
+export type UsersGetMeData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/users/me/';
+};
+
+export type UsersGetMeResponses = {
+  /**
+   * OK
+   */
+  200: MeOut;
+};
+
+export type UsersGetMeResponse = UsersGetMeResponses[keyof UsersGetMeResponses];
+
+export type UsersUpdateMeData = {
+  body: MeUpdateIn;
+  path?: never;
+  query?: never;
+  url: '/api/users/me/';
+};
+
+export type UsersUpdateMeResponses = {
+  /**
+   * OK
+   */
+  200: MeOut;
+};
+
+export type UsersUpdateMeResponse =
+  UsersUpdateMeResponses[keyof UsersUpdateMeResponses];
+
+export type UsersDeleteMeAvatarData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/users/me/avatar/';
+};
+
+export type UsersDeleteMeAvatarResponses = {
+  /**
+   * OK
+   */
+  200: unknown;
+};
+
+export type UsersUploadMeAvatarData = {
+  /**
+   * FileParams
+   */
+  body: {
+    /**
+     * File
+     */
+    file: Blob | File;
+  };
+  path?: never;
+  query?: never;
+  url: '/api/users/me/avatar/';
+};
+
+export type UsersUploadMeAvatarResponses = {
+  /**
+   * OK
+   */
+  200: MeOut;
+};
+
+export type UsersUploadMeAvatarResponse =
+  UsersUploadMeAvatarResponses[keyof UsersUploadMeAvatarResponses];
 
 export type UsersDeleteUserData = {
   body?: never;
@@ -953,3 +1248,55 @@ export type UsersRestoreUserResponses = {
 
 export type UsersRestoreUserResponse =
   UsersRestoreUserResponses[keyof UsersRestoreUserResponses];
+
+export type UsersDeleteAvatarData = {
+  body?: never;
+  path: {
+    /**
+     * User Id
+     */
+    user_id: number;
+  };
+  query?: never;
+  url: '/api/users/{user_id}/avatar/';
+};
+
+export type UsersDeleteAvatarResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type UsersDeleteAvatarResponse =
+  UsersDeleteAvatarResponses[keyof UsersDeleteAvatarResponses];
+
+export type UsersUploadAvatarData = {
+  /**
+   * FileParams
+   */
+  body: {
+    /**
+     * File
+     */
+    file: Blob | File;
+  };
+  path: {
+    /**
+     * User Id
+     */
+    user_id: number;
+  };
+  query?: never;
+  url: '/api/users/{user_id}/avatar/';
+};
+
+export type UsersUploadAvatarResponses = {
+  /**
+   * OK
+   */
+  200: UserOut;
+};
+
+export type UsersUploadAvatarResponse =
+  UsersUploadAvatarResponses[keyof UsersUploadAvatarResponses];
