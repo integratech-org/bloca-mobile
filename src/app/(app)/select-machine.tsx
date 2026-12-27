@@ -6,6 +6,7 @@ import { MachineList } from '@/features/machines/components/machine-list';
 import { OfflineMachineDialog } from '@/features/machines/components/offline-machine-dialog';
 import { SelectMachineHeader } from '@/features/machines/components/select-machine-header';
 import { useOfflineMachineDialogStore } from '@/features/machines/stores/offline-machine-dialog-store';
+import { useUser } from '@/lib/auth';
 import { router } from 'expo-router';
 import { Button, Spinner, Typography } from 'heroui-native';
 import { useEffect, useState } from 'react';
@@ -16,6 +17,8 @@ export default function SelectMachineScreen() {
   const [accentFg] = useCSSVariable(['--color-accent-foreground']) as string[];
   const { data: machines = [] } = useGetMachinesSelectable();
   const { data: session } = useCurrentSession();
+  const { data: me } = useUser();
+
   const [selectedMachineId, setSelectedMachineId] = useState<string | null>(
     null,
   );
@@ -49,7 +52,7 @@ export default function SelectMachineScreen() {
   return (
     <Screen edges={['top', 'left', 'right', 'bottom']}>
       <View className='flex-1 gap-6 p-4'>
-        <SelectMachineHeader />
+        <SelectMachineHeader name={me?.full_name ?? ''} />
 
         <View>
           <Typography.Heading type='h6'>Select a machine</Typography.Heading>

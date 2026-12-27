@@ -4,7 +4,11 @@ import { SignOutIcon } from 'phosphor-react-native/src/icons/SignOut';
 import { View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
-export function SelectMachineHeader() {
+interface Props {
+  name: string;
+}
+
+export function SelectMachineHeader({ name }: Props) {
   const [fg] = useCSSVariable(['--color-foreground']) as string[];
 
   const logout = useLogout();
@@ -28,7 +32,7 @@ export function SelectMachineHeader() {
       <View className='flex-1'>
         <Typography.Paragraph type='body-xs'>Welcome Back</Typography.Paragraph>
         <Typography.Paragraph type='body' className='font-bold'>
-          John Doe
+          {name}
         </Typography.Paragraph>
       </View>
     </View>

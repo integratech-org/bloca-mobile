@@ -53,7 +53,7 @@ export function RootNavigator() {
   const hasCompletedOnboarding = useOnboardingStore(
     (s) => s.hasCompletedOnboarding,
   );
-  const { data: user, isPending } = useUser();
+  const { data: me, isPending } = useUser();
   const ready = hasHydrated && !isPending;
 
   useEffect(() => {
@@ -73,11 +73,11 @@ export function RootNavigator() {
       </Stack.Protected>
 
       <Stack.Protected guard={hasCompletedOnboarding}>
-        <Stack.Protected guard={!user}>
+        <Stack.Protected guard={!me}>
           <Stack.Screen name='auth' />
         </Stack.Protected>
 
-        <Stack.Protected guard={!!user}>
+        <Stack.Protected guard={!!me}>
           <Stack.Screen name='(app)' />
         </Stack.Protected>
       </Stack.Protected>
