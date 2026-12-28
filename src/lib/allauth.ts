@@ -236,7 +236,7 @@ export interface SignupPayload {
 }
 
 export interface ResetPasswordPayload {
-  key: string;
+  code: string;
   password: string;
 }
 
