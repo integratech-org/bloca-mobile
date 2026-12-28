@@ -1,9 +1,11 @@
 import { Screen } from '@/components/screen';
 import { StyledRefreshControl } from '@/components/styled-refresh-control';
+import { getRoleLabel } from '@/config/roles';
 import { THEME_OPTIONS } from '@/constants/theme';
 import { ProfileHeader } from '@/features/profile/components/profile-header';
 import { SettingsSection } from '@/features/profile/components/settings-section';
-import { useLogout } from '@/lib/auth';
+import { useLogout, useUser } from '@/lib/auth';
+import { obscureAddress, obscureEmail, obscurePhone } from '@/lib/utils';
 import { useThemeStore } from '@/stores/theme-store';
 import { router } from 'expo-router';
 import { Button, Spinner } from 'heroui-native';
@@ -17,6 +19,7 @@ import { ScrollView } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
 export default function ProfileScreen() {
+  const { data: me } = useUser();
   const [accent, dangerSoftFg] = useCSSVariable([
     '--color-accent',
     '--color-danger-soft-foreground',
@@ -49,7 +52,11 @@ export default function ProfileScreen() {
           />
         }
       >
-        <ProfileHeader name='John Doe' role='Operator' avatarUrl='' />
+        <ProfileHeader
+          name={me?.full_name ?? ''}
+          role={getRoleLabel(me?.role ?? '')}
+          avatarUrl={me?.avatar ?? ''}
+        />
 
         <SettingsSection
           title='Account'
@@ -57,19 +64,19 @@ export default function ProfileScreen() {
             {
               icon: EnvelopeSimpleIcon,
               label: 'Email',
-              value: 'j•••@company.com',
+              value: obscureEmail(me?.email ?? ''),
               onPress: () => router.push('/(app)/settings/change-email'),
             },
             {
               icon: PhoneIcon,
               label: 'Contact Number',
-              value: '+63 9•• ••• ••34',
+              value: obscurePhone(me?.phone_number ?? ''),
               onPress: () => router.push('/(app)/settings/change-contact'),
             },
             {
               icon: MapPinIcon,
               label: 'Address',
-              value: 'Brgy. •••, Quezon City',
+              value: obscureAddress(me?.city_municipality ?? ''),
               onPress: () => router.push('/(app)/settings/edit-address'),
             },
             {
