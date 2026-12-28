@@ -5,7 +5,8 @@ import { HouseIcon } from 'phosphor-react-native/src/icons/House';
 import { ClockCounterClockwiseIcon } from 'phosphor-react-native/src/icons/ClockCounterClockwise';
 import { UserIcon } from 'phosphor-react-native/src/icons/User';
 import { CubeIcon } from 'phosphor-react-native/src/icons/Cube';
-
+import { Pressable, View } from 'react-native';
+import { PlusIcon } from 'phosphor-react-native/src/icons/Plus';
 export default function TabsLayout() {
   const [surface, accent, muted, border] = useCSSVariable([
     '--surface',
@@ -48,15 +49,33 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name='batch-processing'
+        name='machine-information'
         options={{
-          title: 'Batch',
+          title: 'Machine',
           tabBarIcon: ({ color, focused }) => (
             <CubeIcon
               size={30}
               weight={focused ? 'fill' : 'regular'}
               color={color as string}
             />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name='batch-processing'
+        options={{
+          tabBarButton: (props) => (
+            <View className='flex-1 items-center justify-center'>
+              <Pressable
+                onPress={props.onPress}
+                onLongPress={props.onLongPress}
+                accessibilityRole='button'
+                accessibilityLabel='Batch processing'
+                className='bg-accent h-10 w-16 items-center justify-center rounded-2xl shadow-lg'
+              >
+                <PlusIcon size={30} color="white" weight='bold' />
+              </Pressable>
+            </View>
           ),
         }}
       />
